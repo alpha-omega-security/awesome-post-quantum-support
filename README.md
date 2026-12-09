@@ -1,12 +1,10 @@
 # Awesome Post-Quantum Support
 
-**PRE-RELEASE: This content is still undergoing validation and may be incorrect.**
-
 A community-maintained, source-linked catalog of **post-quantum cryptography
 in open-source software**: which projects and versions implement which
 algorithms, and where those implementations can actually be used.
 
-**Last catalog review: 2026-12-05.** This is an evidence-backed starting point,
+**Last catalog review: 2026-12-09.** This is an evidence-backed starting point,
 not an exhaustive survey. Rows distinguish primitive APIs from protocol
 integrations and released support from prototypes.
 
@@ -393,5 +391,4 @@ See the [contribution guide](CONTRIBUTING.md) for the evidence checklist, row te
 
 ## License
 
-This catalog and contributions are covered by [Apache-2.0](LICENSE).
-Linked projects have their own licenses.
+This catalog and contributions are covered by [Apache-2.0](LICENSE). Linked projects have their own licenses.
