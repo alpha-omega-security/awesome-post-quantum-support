@@ -24,6 +24,13 @@ ROW = r"| [Fixture](https://example.org/) | C#, F# / SDK | **Unknown** | `A\|B` 
 
 
 class SiteBuildTests(unittest.TestCase):
+    def test_links_to_catalog_json_in_head_and_main_navigation(self):
+        page = build_page(catalog(ROW))
+        head = page.split("</head>", 1)[0]
+        navigation = page.split('<nav aria-label="Main navigation">', 1)[1].split("</nav>", 1)[0]
+        self.assertIn('<link rel="alternate" type="application/json" href="./catalog.json" title="Catalog JSON">', head)
+        self.assertIn('<a href="./catalog.json">Catalog JSON</a>', navigation)
+
     def test_reads_records_and_notice_without_treating_templates_as_data(self):
         source = catalog(ROW) + "\n## Contributing\n\n```markdown\n" + ROW + "\n```\n"
         result = build_page(source)
