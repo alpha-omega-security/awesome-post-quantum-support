@@ -135,8 +135,8 @@ footer a { font-size: .86rem; font-weight: 600; }
   .topbar nav { gap: 1rem; }
 }
 @media (max-width: 580px) {
-  .topbar { padding-block: .7rem; }
-  .topbar nav { gap: .75rem; font-size: .78rem; }
+  .topbar { padding-block: .7rem; flex-wrap: wrap; }
+  .topbar nav { gap: .75rem; font-size: .78rem; flex-wrap: wrap; }
   .repo-link { padding: .25rem .45rem; }
   .hero-inner { display: block; padding-top: 2rem; }
   .plate { display: none; }
