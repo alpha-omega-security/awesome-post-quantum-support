@@ -19,7 +19,7 @@ WEB = Path(__file__).resolve().parent
 ROOT = WEB.parent
 DIST = ROOT / "dist"
 CATALOG_SCHEMA_VERSION = 1
-REPO = "https://github.com/alpha-omega-security/awesome-post-quantum-support"
+REPO = "https://github.com/alpha-omega-security/pq-atlas"
 RECORD_COLUMNS = ("Project", "Language / ecosystem", "First supporting release")
 REQUIRED_TABLES = {
     "Libraries and runtimes", "Protocol integrations", "Verification tools", "Additional algorithms"

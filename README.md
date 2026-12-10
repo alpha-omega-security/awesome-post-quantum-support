@@ -1,4 +1,4 @@
-# Awesome Post-Quantum Support
+# PQ Atlas
 
 A community-maintained, source-linked catalog of **post-quantum cryptography
 in open-source software**: which projects and versions implement which
@@ -19,7 +19,7 @@ integrations and released support from prototypes.
 [Coverage gaps](#coverage-gaps) |
 [Contribution guide](CONTRIBUTING.md)
 
-**[Browse the searchable catalog on GitHub Pages](https://alpha-omega-security.github.io/awesome-post-quantum-support/)** — filter by collection or language, then open a record for its evidence.
+**[Browse the searchable catalog on GitHub Pages](https://alpha-omega-security.github.io/pq-atlas/)** — filter by collection or language, then open a record for its evidence.
 
 ## Reading the tables
 
@@ -381,7 +381,7 @@ Contributions with versioned upstream evidence are especially welcome:
 | Hardware signing: TKey PQ | C, Go / device signer and host tools. The [0.0.1 alpha](https://github.com/tillitis/tkey-pq-device-signer/releases/tag/v0.0.1) exposes ML-DSA-44 [external-mu signing](https://github.com/tillitis/tkey-pq-device-signer/blob/v0.0.1/signer/main.c#L366-L371) with [host-computed mu](https://github.com/tillitis/tkey-pq-device-sign/blob/v0.0.1/tkeysign.go#L79-L100). The tagged [CLI build](https://github.com/tillitis/tkey-pq-sign-cli/blob/v0.0.1/go.mod#L5-L13) uses a local `/tkeysign` replacement; the [README's 4 KB limit](https://github.com/tillitis/tkey-pq-device-signer/blob/v0.0.1/README.md#L5-L16) needs clarification against the [64-byte device input](https://github.com/tillitis/tkey-pq-device-signer/blob/v0.0.1/signer/main.c#L224-L234). The [hardware harness](https://github.com/tillitis/tkey-pq-device-signer/blob/v0.0.1/tests/run_mldsa_hw_local.sh#L265-L303) was inspected, not run; a reproducible host/device integration and first verified supporting release remain **Not established**/**Unknown**. Checked 2026-12-07. |
 | Language and protocol integrations | Earliest Net::HTTP, CPython ssl and reqwest builds supporting hybrid exchange. For each, identify the released client, TLS backend and build settings, then capture the negotiated group. |
 | Android platform TLS | Record the installed Conscrypt module, application compatibility setting and negotiated group on a device. The standalone Maven release has a separate default. |
-| SSH authentication | Check the first portable OpenSSH release containing `ssh-mldsa87-p384` and its host, user and CA defaults. [Upstream release follow-up](https://github.com/alpha-omega-security/awesome-post-quantum-support/issues/4) |
+| SSH authentication | Check the first portable OpenSSH release containing `ssh-mldsa87-p384` and its host, user and CA defaults. [Upstream release follow-up](https://github.com/alpha-omega-security/pq-atlas/issues/4) |
 | Transparency: Sigsum | Go, C / transparency ecosystem. [Sigsum v2 remains a draft](https://github.com/sigsum/sigsum/blob/9694e6413ec1657c49001d843dab49737a151cdc/sigsum-v2.md#L1-L4). Sigsum-go's development-tag ML-DSA-44 primitive is cataloged separately; it does not establish completed PQ log/witness/client interoperability or deployment. The shared Sigsum/Sigstore [identity-transparency proposal](https://github.com/C2SP/C2SP/pull/244) is also unmerged. First supporting protocol release: **Unknown**. Checked 2026-12-07. |
 | TUF metadata: Sigstore Rust | Rust / Cargo. The 0.12.0 `sigstore-crypto` and `sigstore-tuf` releases implement ML-DSA-44/65/87 backend calls and TAP 21 payload verification through aws-lc-rs 1.18. Tagged tests reviewed cover algorithm parsing and classical TUF verification, not ML-DSA backend execution; first demonstrated supporting release remains **Unknown**. [Crypto release](https://github.com/sigstore/sigstore-rust/releases/tag/sigstore-crypto-v0.12.0), [backend calls](https://github.com/sigstore/sigstore-rust/blob/sigstore-crypto-v0.12.0/crates/sigstore-crypto/src/verification.rs#L227-L240), [TUF release](https://github.com/sigstore/sigstore-rust/releases/tag/sigstore-tuf-v0.12.0), [TAP 21 verification path](https://github.com/sigstore/sigstore-rust/blob/sigstore-tuf-v0.12.0/crates/sigstore-tuf/src/key.rs#L144-L168). Checked 2026-12-07. |
 

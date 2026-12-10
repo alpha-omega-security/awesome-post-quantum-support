@@ -81,7 +81,7 @@ CHANNELS = {
 
 def published_versions(url, parse):
     body = subprocess.check_output(["curl", "-fsSL", "--retry", "2", "--max-time", "45",
-                                    "-A", "awesome-post-quantum-support release review", url], text=True)
+                                    "-A", "pq-atlas release review", url], text=True)
     versions = set(parse(body))
     if not versions or not all(isinstance(v, str) and v.strip() for v in versions):
         raise ValueError(f"Empty or invalid publisher index: {url}")

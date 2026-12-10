@@ -24,6 +24,15 @@ ROW = r"| [Fixture](https://example.org/) | C#, F# / SDK | **Unknown** | `A\|B` 
 
 
 class SiteBuildTests(unittest.TestCase):
+    def test_repository_and_relative_source_links_use_renamed_repository(self):
+        page, snapshot = build_catalog(catalog(ROW))
+        repo = "https://github.com/alpha-omega-security/pq-atlas"
+        self.assertIn(f'href="{repo}"', page)
+        self.assertIn(f'href="{repo}/blob/main/CONTRIBUTING.md"', page)
+        self.assertIn(f'href="{repo}/blob/main/notes.md"', page)
+        self.assertIn({"label": "Notes", "url": f"{repo}/blob/main/notes.md"},
+                      snapshot["records"][0]["sources"])
+
     def test_links_to_catalog_json_in_head_and_main_navigation(self):
         page = build_page(catalog(ROW))
         head = page.split("</head>", 1)[0]
