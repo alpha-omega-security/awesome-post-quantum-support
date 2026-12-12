@@ -15,8 +15,9 @@ support): `Kyber`, `Dilithium`, `SPHINCS+`, `X25519Kyber768`.
 
 ## GitHub search
 
-Use `--json` and `--limit 50`. Skip owners already in the catalog unless the
-result is a new milestone.
+Use `--json` and `--limit 50`. For catalog deduplication, skip only results whose
+normalized repository URL and feature/milestone are already recorded; do not
+exclude entire owners.
 
 ```sh
 gh search prs "ML-KEM" --merged-at ">CUTOFF" --json repository,title,url,closedAt
