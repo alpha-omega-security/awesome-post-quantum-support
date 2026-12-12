@@ -160,7 +160,9 @@ cell counts, missing source links or incorrect ordering. Re-run until both pass.
 
 ### 8. Finish
 
-1. Set `seen.json.last_run` to today's date. Keep `skipped` sorted by `key`.
+1. Set `seen.json.last_run` to today's date only if no eligible leads remain
+   deferred by the candidate limit or **Skip this time**; otherwise preserve
+   its previous value. Keep `skipped` sorted by `key`.
 2. Print a summary. List each candidate, its decision and the table it went to.
    Include any remaining uncertainty for the PR description. Report leads
    dropped in triage by count and reason.
