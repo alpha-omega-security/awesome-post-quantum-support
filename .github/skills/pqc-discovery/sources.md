@@ -25,9 +25,9 @@ gh search prs "ML-DSA" --merged-at ">CUTOFF" --json repository,title,url,closedA
 gh search prs "SLH-DSA" --merged-at ">CUTOFF" --json repository,title,url,closedAt
 gh search prs "X25519MLKEM768" --merged-at ">CUTOFF" --json repository,title,url,closedAt
 gh search prs "post-quantum" --merged-at ">CUTOFF" --json repository,title,url,closedAt
-gh search repos "ML-KEM" --updated ">CUTOFF" --stars ">50" --json fullName,url,description,stargazersCount
-gh search repos "ML-DSA" --updated ">CUTOFF" --stars ">50" --json fullName,url,description,stargazersCount
-gh search repos "post-quantum" --updated ">CUTOFF" --stars ">100" --json fullName,url,description,stargazersCount
+gh search repos "ML-KEM" --updated ">CUTOFF" --stars ">50" --json fullName,url,description,stargazersCount,license
+gh search repos "ML-DSA" --updated ">CUTOFF" --stars ">50" --json fullName,url,description,stargazersCount,license
+gh search repos "post-quantum" --updated ">CUTOFF" --stars ">100" --json fullName,url,description,stargazersCount,license
 gh search issues "post-quantum" --created ">CUTOFF" --json repository,title,url
 ```
 
@@ -39,6 +39,20 @@ For release notes of a cataloged project:
 ```sh
 gh release view TAG --repo OWNER/REPO --json body,publishedAt,url
 ```
+
+## License lookup
+
+See the license check in [SKILL.md](SKILL.md#license-check).
+
+```sh
+gh api repos/OWNER/REPO/license --jq '.license.spdx_id'
+gh api "repos/OWNER/REPO/contents/LICENSE?ref=TAG" --jq '.download_url'
+```
+
+GitHub reports `NOASSERTION` (from `gh api`) or `other` (from
+`gh search repos`) for both multi-licensed projects and source-available
+licenses. For example, BUSL projects report `NOASSERTION`. Read the license
+files at the release tag before deciding.
 
 ## Catalog release check
 
