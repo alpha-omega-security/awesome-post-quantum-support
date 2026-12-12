@@ -134,7 +134,9 @@ repository match can refer to a provider shared by several applications.
 The [`pqc-discovery` agent skill](.github/skills/pqc-discovery/SKILL.md) searches
 GitHub and selected web feeds for new projects, new milestones and coverage gaps
 that can be promoted. It researches each candidate against this checklist and
-asks for approval one candidate at a time before editing `README.md`.
+only proposes projects whose PQC code is released under an OSI-approved
+open-source license. It asks for approval one candidate at a time before
+editing `README.md`.
 Candidates skipped permanently are recorded in its `seen.json` file so later
 runs skip them. Its proposals are a starting point. Review the evidence and the
 diff as you would any other contribution.
