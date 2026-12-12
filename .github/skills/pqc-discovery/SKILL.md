@@ -39,8 +39,9 @@ Supporting files in this directory:
    `sources` and `checked_on`.
 2. Read the **Coverage gaps** table in `README.md` (it is not in
    `catalog.json`).
-3. Load `seen.json`. The cutoff date is `last_run`, or the README's
-   **Last catalog review** date if `last_run` is null.
+3. Load `seen.json`. Use the day before `last_run` as the search cutoff, or
+   the day before the README's **Last catalog review** date if `last_run` is null.
+   Re-scan this overlap and let triage remove already recorded milestones.
 4. Build a known set of normalized upstream URLs
    (`https://github.com/owner/repo`, lowercase) from `project_links` and the
    gap rows.
