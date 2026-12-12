@@ -129,6 +129,16 @@ To compare a cryptography research snapshot, run
 the original observation, build scope, repository role and source pointer. A
 repository match can refer to a provider shared by several applications.
 
+## Assisted discovery
+
+The [`pqc-discovery` agent skill](.github/skills/pqc-discovery/SKILL.md) searches
+GitHub and selected web feeds for new projects, new milestones and coverage gaps
+that can be promoted. It researches each candidate against this checklist and
+asks for approval one candidate at a time before editing `README.md`.
+Candidates skipped permanently are recorded in its `seen.json` file so later
+runs skip them. Its proposals are a starting point. Review the evidence and the
+diff as you would any other contribution.
+
 ## Running the probes
 
 The handshake probes run against local peers. Run `ruby scripts/probe_net_http.rb`
